@@ -204,7 +204,7 @@ def express_page(k, d):
     perks = ''.join(f'<div class="card" data-tilt data-rv><div class="body"><div class="ico">{i}</div><h3>{a}</h3><p class="muted">{b}</p></div></div>' for i, a, b in d['perks'])
     pics = ''.join(f'<div class="layer l{n}"><img src="{img(i, 700)}" alt=""></div>' for n, i in enumerate(d['hero'], 1))
     scene = f'<div class="scene" aria-hidden="true"><div class="stage">{pics}</div></div>'
-    btns = f'<div class="row"><a class="btn" href="{book}" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn ghost" href="mailto:hola@sahelproject.es">Email</a></div>'
+    btns = f'<div class="row"><a class="btn" href="{book}" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn ghost" href="mailto:sahel.shy@gmail.com">Email</a></div>'
     return f'''<!doctype html>
 <html lang="es" data-demo="{k}"{' class="upper"' if d['upper'] else ''}>
 <head>

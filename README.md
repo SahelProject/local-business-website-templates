@@ -1,5 +1,7 @@
 # Local Business Website Templates
 
+[![check](https://github.com/SahelProject/local-business-website-templates/actions/workflows/check.yml/badge.svg)](https://github.com/SahelProject/local-business-website-templates/actions/workflows/check.yml)
+
 Multi-page demo websites for six types of local business, generated from one Python script. Plain HTML, CSS and JavaScript: no framework, no npm dependencies and no build tools beyond Python 3.
 
 Live demos: **[sahelproject.es/demos](https://sahelproject.es/demos/)**
@@ -8,6 +10,8 @@ Live demos: **[sahelproject.es/demos](https://sahelproject.es/demos/)**
 |---|---|---|
 | ![Barbershop](docs/img/barberia.jpg)<br>[Barbershop](https://sahelproject.es/demos/barberia/) | ![Beauty salon](docs/img/salon-belleza.jpg)<br>[Beauty salon](https://sahelproject.es/demos/salon-belleza/) | ![Dental clinic](docs/img/clinica-dental.jpg)<br>[Dental clinic](https://sahelproject.es/demos/clinica-dental/) |
 | ![Gym](docs/img/gimnasio.jpg)<br>[Gym](https://sahelproject.es/demos/gimnasio/) | ![Restaurant](docs/img/restaurante.jpg)<br>[Restaurant](https://sahelproject.es/demos/restaurante/) | ![Real estate](docs/img/inmobiliaria.jpg)<br>[Real estate](https://sahelproject.es/demos/inmobiliaria/) |
+
+> **¿Tienes un negocio y quieres una web así?** Pide una [revisión gratis](https://sahelproject.es/#revision-gratis) o mira los [precios](https://sahelproject.es/#pricing).
 
 The site content is in Spanish. The businesses, prices and listings are examples.
 
