@@ -14,10 +14,8 @@
     if (u.host === 'wa.me' && u.searchParams.get('text')) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(swap(u.searchParams.get('text')));
     else if (u.origin === location.origin && u.pathname.indexOf('/demos/' + key + '/') === 0) { u.searchParams.set('negocio', wanted); a.href = u.href; }
   });
-  var bar = document.createElement('p');
-  bar.textContent = 'Vista previa con el nombre «' + wanted + '». No es su web oficial.';
-  bar.style.cssText = 'margin:0;padding:8px 12px;background:#0b1220;color:#fff;text-align:center;font:600 13px/1.4 system-ui,sans-serif';
-  document.body.prepend(bar);
+  // demo-kit.js shows this label in the bottom bar, where it stays visible
+  document.documentElement.dataset.preview = wanted;
 })();
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
