@@ -1,4 +1,24 @@
 // Behaviour for the multi-page demos. No libraries. Forms only open WhatsApp (demo).
+// Preview with the visitor's business name: /demos/<trade>/?negocio=Name
+(function () {
+  var wanted = (new URLSearchParams(location.search).get('negocio') || '').replace(/[^\p{L}\p{N} .,&'’·+-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  var key = location.pathname.split('/')[2];
+  var sample = { barberia: 'Barbería Ejemplo', 'salon-belleza': 'Bella Salón', 'clinica-dental': 'Dentia Premium', restaurante: 'Brasa & Olivo', gimnasio: 'Gimnasio Premium', inmobiliaria: 'Moderna Inmobiliaria' }[key];
+  if (!wanted || !sample || location.pathname.indexOf('/legal/') > -1) return;
+  var swap = function (s) { return s.split(sample).join(wanted); };
+  document.title = swap(document.title);
+  var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node;
+  while ((node = walk.nextNode())) if (node.nodeValue.indexOf(sample) > -1 && !/^(SCRIPT|STYLE)$/.test(node.parentNode.nodeName)) node.nodeValue = swap(node.nodeValue);
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var u = new URL(a.href);
+    if (u.host === 'wa.me' && u.searchParams.get('text')) a.href = u.origin + u.pathname + '?text=' + encodeURIComponent(swap(u.searchParams.get('text')));
+    else if (u.origin === location.origin && u.pathname.indexOf('/demos/' + key + '/') === 0) { u.searchParams.set('negocio', wanted); a.href = u.href; }
+  });
+  var bar = document.createElement('p');
+  bar.textContent = 'Vista previa con el nombre «' + wanted + '». No es su web oficial.';
+  bar.style.cssText = 'margin:0;padding:8px 12px;background:#0b1220;color:#fff;text-align:center;font:600 13px/1.4 system-ui,sans-serif';
+  document.body.prepend(bar);
+})();
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
