@@ -17,10 +17,12 @@ The site content is in Spanish. The businesses, prices and listings are examples
 
 ## What is included
 
-- Three versions of every site: one page, five pages, and a full version with booking
-- Four-step booking form that opens WhatsApp with the request already written
-- Price estimator, and a mortgage calculator for real estate
-- Category filters, photo dialog, draggable 3D gallery and card tilt effects
+- Three versions of every site: one page, five pages, and a full version with booking, with a bar to switch between them
+- A layout of its own for each trade: price board, arch portrait, treatment list, class timetable, printed menu, home search
+- "Open now" label and bookable days and times, both worked out from the opening hours
+- Four-step booking that opens WhatsApp with the request already written, shows what the business receives, and saves a calendar file
+- Price estimator, group menu calculator, and a mortgage calculator for real estate
+- Category filters, photo viewer with keyboard control, and a map that loads only on request
 - Responsive layout, a skip link, and support for `prefers-reduced-motion`
 - `LocalBusiness` structured data
 
@@ -39,12 +41,14 @@ Links are absolute (`/demos/...`), so serve the repository from the root of a do
 | File | Purpose |
 |---|---|
 | `demos_data.py` | Content and theme of each business: texts, services, colours, fonts |
+| `demos_extra.py` | Layout, photos, opening hours and plan details of each business |
+| `demos_icons.py` | Line icons from [Lucide](https://lucide.dev), ISC License |
 | `build.py` | Page templates. Turns the data into static HTML |
-| `demos/demo-x.css`, `demos/demo-x.js` | Shared styles and behaviour |
+| `demos/sector.css`, `demos/sector.js` | Shared styles and behaviour |
 | `demos/demo-kit.js` | Demo notice bar and AI assistant widget |
 | `check.py` | Site checks, also run by GitHub Actions |
 
-To change a site, edit its entry in `demos_data.py` and run `build.py` again.
+To change a site, edit its entry in `demos_data.py` or `demos_extra.py` and run `build.py` again.
 
 ## Limits
 
