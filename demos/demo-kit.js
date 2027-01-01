@@ -37,3 +37,9 @@ fetch('/api/agent/execute',{method:'POST',headers:{'Content-Type':'application/j
 (function(){if(!/(^|\.)sahelproject\.es$/.test(location.hostname))return;function hit(e){try{navigator.sendBeacon('/api/event',JSON.stringify({event:e}));}catch(_){}}
 if(self===top)hit('demo_opened');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.href.indexOf('https://wa.me/')===0)hit('whatsapp_clicked');});})();
+
+/* On a phone the assistant button waits until the visitor scrolls, so it never covers the first buttons. */
+(function(){var b=document.querySelector('.syc-btn');if(!b||!window.matchMedia)return;
+var st=document.createElement('style');st.textContent='@media(max-width:700px){.syc-btn.wait{visibility:hidden;opacity:0}}';document.head.appendChild(st);
+function f(){b.classList.toggle('wait',window.scrollY<160&&document.documentElement.scrollHeight>innerHeight+400);}
+addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
