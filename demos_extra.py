@@ -105,7 +105,7 @@ PLANS = {
   gives=['Reserva en 4 pasos que te llega por WhatsApp', 'Calculadora de precios', 'Hasta 8 páginas con galería'], next=('premium', 'Con Premium, tu cliente recorre tu local haciendo scroll.')),
 'premium': dict(name='Premium', price='2.490 €'),
 }
-PREMIUM = ('barberia', 'restaurante', 'gimnasio', 'inmobiliaria')
+PREMIUM = ('barberia', 'salon-belleza', 'restaurante', 'gimnasio', 'inmobiliaria')
 
 # One-page portfolio for a photographer (site only). Same look system, its own layout.
 PHOTO = dict(brand='Lumen Studio', sector='Fotografía en Madrid', upper=False,
